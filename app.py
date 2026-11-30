@@ -2,7 +2,11 @@ import streamlit as st
 import joblib
 import pandas as pd
 
-model = joblib.load("pipeline.pkl")
+@st.cache_resource
+def load_model():
+    return joblib.load("pipeline.pkl")
+
+model = load_model()
 
 columns = [
     'Transaction_Amount', 'Time_of_Transaction', 'Previous_Fraudulent_Transactions',
